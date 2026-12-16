@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emiliano Aguilar | Software Engineer</title>
+  <meta name="description" content="Resume of Emiliano Aguilar — Backend, Cloud Infrastructure & Security Automation Software Engineer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f4f8',
+              100: '#d9e2ec',
+              600: '#243b53',
+              700: '#102a43',
+              800: '#0b1f33',
+              900: '#061523',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @media print {
+      @page {
+        size: letter;
+        margin: 0.45in 0.55in;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 9.5pt !important;
+        line-height: 1.35 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .resume-shell {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+      }
+
+      .print-header {
+        margin-bottom: 0.75rem !important;
+        padding-bottom: 0.65rem !important;
+      }
+
+      .print-section {
+        margin-bottom: 0.75rem !important;
+        break-inside: avoid;
+      }
+
+      .print-item {
+        margin-bottom: 0.5rem !important;
+        break-inside: avoid;
+      }
+
+      .print-heading {
+        font-size: 9pt !important;
+        margin-bottom: 0.35rem !important;
+        padding-bottom: 0.15rem !important;
+        border-bottom-color: #cbd5e1 !important;
+        color: #102a43 !important;
+      }
+
+      .print-pill {
+        border: 1px solid #cbd5e1 !important;
+        background: #f8fafc !important;
+        color: #1e293b !important;
+        padding: 1px 6px !important;
+        font-size: 8pt !important;
+      }
+
+      a {
+        color: #0f172a !important;
+        text-decoration: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 font-sans antialiased transition-colors duration-200">
+  <nav class="no-print sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[860px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="./" class="text-sm font-semibold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block" aria-hidden="true"></span>
+        <span>emilianoaguilar.dev</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <a
+          href="./resume.pdf"
+          download="Emiliano_Aguilar_Resume.pdf"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-navy-700 hover:bg-navy-600 text-white dark:bg-sky-600 dark:hover:bg-sky-500 transition-colors shadow-sm"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+          </svg>
+          <span>Download PDF</span>
+        </a>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:border-slate-700 transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+          </svg>
+          <span class="hidden sm:inline">Print View</span>
+        </button>
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle dark mode"
+          title="Toggle Light / Dark mode"
+          class="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-colors"
+        >
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <main class="py-6 px-3 sm:py-10 sm:px-6">
+    <article class="resume-shell max-w-[860px] mx-auto bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 px-6 py-8 sm:px-12 sm:py-11">
+      <header class="print-header pb-6 mb-7 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex flex-col gap-1.5">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Emiliano Aguilar
+          </h1>
+          <p class="text-base sm:text-lg font-medium text-navy-700 dark:text-sky-400">
+            Backend, Cloud Infrastructure &amp; Security Automation Software Engineer
+          </p>
+        </div>
+        <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/>
+              <circle cx="12" cy="11" r="2.2"/>
+            </svg>
+            <span>California (Open to Remote)</span>
+          </span>
+          <a href="mailto:emiliano@emilianoaguilar.dev" class="inline-flex items-center gap-1.5 hover:text-navy-700 dark:hover:text-sky-400 transition-colors">
+            <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6"/>
+            </svg>
+            <span>emiliano@emilianoaguilar.dev</span>
+          </a>
+          <a href="https://www.linkedin.com/in/emilianoaguilar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-navy-700 dark:hover:text-sky-400 transition-colors">
+            <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+            <span>linkedin.com/in/emilianoaguilar</span>
+          </a>
+          <a href="https://github.com/emilianoaguilardev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-navy-700 dark:hover:text-sky-400 transition-colors">
+            <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            <span>github.com/emilianoaguilardev</span>
+          </a>
+          <a href="https://emilianoaguilar.dev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-navy-700 dark:hover:text-sky-400 transition-colors">
+            <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 000 18M12 3a14 14 0 010 18"/>
+            </svg>
+            <span>emilianoaguilar.dev</span>
+          </a>
+        </div>
+      </header>
+      <section class="print-section mb-8">
+        <h2 class="print-heading text-xs font-bold uppercase tracking-widest text-navy-700 dark:text-sky-400 border-b border-slate-200 dark:border-slate-800 pb-2 mb-3">
+          Summary
+        </h2>
+        <p class="text-sm sm:text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
+          Security-focused Software Engineer (Staff B) with 4+ years of remote experience automating enterprise vulnerability remediation, Patch Tuesday workflows, and cloud compliance across Microsoft Azure, Windows Server, Linux, and Solaris fleets using PowerShell, Python, C#, and ServiceNow REST APIs.
+        </p>
+      </section>
+      <section class="print-section mb-8">
+        <h2 class="print-heading text-xs font-bold uppercase tracking-widest text-navy-700 dark:text-sky-400 border-b border-slate-200 dark:border-slate-800 pb-2 mb-4">
+          Work Experience
+        </h2>
+        <div class="space-y-6">
+          <div class="print-item">
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
+              <div>
+                <h3 class="text-base font-semibold text-slate-900 dark:text-white">
+                  Blackbaud <span class="font-normal text-slate-400 dark:text-slate-500 mx-1">|</span> <span class="text-sm font-medium text-slate-600 dark:text-slate-400">Remote</span>
+                </h3>
+                <p class="text-sm font-medium text-navy-700 dark:text-sky-400">Software Engineer (Staff B)</p>
+              </div>
+              <span class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 shrink-0">
+                Jan 2022 – Mar 2026
+              </span>
+            </div>
+            <ul class="mt-2.5 space-y-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300 list-disc pl-5 marker:text-slate-400 dark:marker:text-slate-500">
+              <li>Automated Patch Tuesday scheduling and change-filing in PowerShell via the ServiceNow REST API across cloud, Windows, Linux, and legacy Solaris/SunOS fleets, cutting ticket-filing times by ~25%.</li>
+              <li>Built an internal browser-automation tool in Python and Selenium, ported it to C# with a desktop UI for operator usability, and later replaced it with direct PowerShell and ServiceNow API automation.</li>
+              <li>Coordinated the enterprise-wide rollout of the CIS Microsoft Azure Foundations Benchmark v2.0.0 across engineering teams, auditing cloud infrastructure to close compliance gaps, document exceptions, and decommission legacy assets.</li>
+              <li>Partnered with cloud infrastructure teams to build automated Azure vulnerability remediation workflows in PowerShell utilizing Azure Functions, Key Vault, Azure Automation, and Azure Policy.</li>
+              <li>Authored PowerShell remediation and deployment scripts and executed scheduled Patch Tuesday maintenance operations across on-premises Windows Server, Microsoft SQL Server, and cloud environments.</li>
+            </ul>
+          </div>
+          <div class="print-item">
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
+              <div>
+                <h3 class="text-base font-semibold text-slate-900 dark:text-white">
+                  Cadent, LLC <span class="font-normal text-slate-400 dark:text-slate-500 mx-1">|</span> <span class="text-sm font-medium text-slate-600 dark:text-slate-400">Remote</span>
+                </h3>
+                <p class="text-sm font-medium text-navy-700 dark:text-sky-400">Site Reliability Engineer Intern</p>
+              </div>
+              <span class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 shrink-0">
+                Jun 2021 – Aug 2021
+              </span>
+            </div>
+            <ul class="mt-2.5 space-y-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300 list-disc pl-5 marker:text-slate-400 dark:marker:text-slate-500">
+              <li>Automated Sumo Logic collector metadata updates using Python, Rundeck, and the Sumo Logic API, reducing manual update time across 50 collectors from ~250 minutes (5 min/collector) to ~2 minutes.</li>
+              <li>Deployed security observability dashboards in Sumo Logic and built automated monitoring scripts to alert on emergency and long-term (2+ week) offline collectors.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="print-section mb-8">
+        <h2 class="print-heading text-xs font-bold uppercase tracking-widest text-navy-700 dark:text-sky-400 border-b border-slate-200 dark:border-slate-800 pb-2 mb-4">
+          Technical Projects
+        </h2>
+        <div class="space-y-6">
+          <div class="print-item">
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <h3 class="text-base font-semibold text-slate-900 dark:text-white">
+                Full-Stack Predictive Data Platform
+              </h3>
+              <span class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 shrink-0">
+                Mar 2026 – Present
+              </span>
+            </div>
+            <div class="mt-1.5 flex flex-wrap gap-1.5">
+              <span class="print-pill px-2 py-0.5 text-xs font-medium rounded-md bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Python</span>
+              <span class="print-pill px-2 py-0.5 text-xs font-medium rounded-md bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Flask</span>
+              <span class="print-pill px-2 py-0.5 text-xs font-medium rounded-md bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">MongoDB</span>
+              <span class="print-pill px-2 py-0.5 text-xs font-medium rounded-md bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Redis</span>
+              <span class="print-pill px-2 py-0.5 text-xs font-medium rounded-md bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Azure Functions</span>
+            </div>
+            <ul class="mt-2.5 space-y-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300 list-disc pl-5 marker:text-slate-400 dark:marker:text-slate-500">
+              <li>Architected and deployed a production full-stack web application featuring automated data ingestion pipelines, regression/simulation models, and subscription billing.</li>
+              <li>Optimized MongoDB indexing, Redis caching, and background worker scheduling to maintain low-latency API performance and minimize cloud compute overhead.</li>
+            </ul>
+          </div>
+          <div class="print-item">
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <h3 class="text-base font-semibold text-slate-900 dark:text-white">
+                Self-Hosted Linux &amp; Docker Infrastructure
+              </h3>
+              <span class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 shrink-0">
+                Mar 2026 – Present
+              </span>
+            </div>
+            <div class="mt-1.5 flex flex-wrap gap-1.5">
+              <span class="print-pill px-2 py-0.5 text-xs font-medium rounded-md bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Ubuntu Linux</span>
+              <span class="print-pill px-2 py-0.5 text-xs font-medium rounded-md bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Docker</span>
+              <span class="print-pill px-2 py-0.5 text-xs font-medium rounded-md bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Nginx</span>
+              <span class="print-pill px-2 py-0.5 text-xs font-medium rounded-md bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Let's Encrypt</span>
+            </div>
+            <ul class="mt-2.5 space-y-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300 list-disc pl-5 marker:text-slate-400 dark:marker:text-slate-500">
+              <li>Provisioned and administered headless Ubuntu Linux servers running isolated containerized Docker workloads, Nginx reverse proxies, and automated TLS/SSL certificate renewals.</li>
+              <li>Migrated high-frequency polling and background worker services from managed cloud infrastructure to local containerized environments to optimize operational costs.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="print-section mb-8">
+        <h2 class="print-heading text-xs font-bold uppercase tracking-widest text-navy-700 dark:text-sky-400 border-b border-slate-200 dark:border-slate-800 pb-2 mb-3">
+          Education
+        </h2>
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
+          <div>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white">
+              University of California, Merced <span class="font-normal text-slate-400 dark:text-slate-500 mx-1">|</span> <span class="text-sm font-medium text-slate-600 dark:text-slate-400">Merced, CA</span>
+            </h3>
+            <p class="text-sm text-slate-700 dark:text-slate-300">B.S. in Computer Science and Engineering</p>
+          </div>
+          <span class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 shrink-0">
+            Dec 2021
+          </span>
+        </div>
+      </section>
+      <section class="print-section">
+        <h2 class="print-heading text-xs font-bold uppercase tracking-widest text-navy-700 dark:text-sky-400 border-b border-slate-200 dark:border-slate-800 pb-2 mb-4">
+          Skills
+        </h2>
+        <dl class="space-y-2.5 text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-1 sm:gap-4 items-baseline">
+            <dt class="font-semibold text-slate-900 dark:text-white">Languages</dt>
+            <dd class="text-slate-700 dark:text-slate-300">Python, PowerShell, C#, JavaScript, SQL, Java, C/C++</dd>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-1 sm:gap-4 items-baseline">
+            <dt class="font-semibold text-slate-900 dark:text-white">Cloud &amp; Infrastructure</dt>
+            <dd class="text-slate-700 dark:text-slate-300">Microsoft Azure (Functions, Key Vault, Automation, Policy, VNets), Docker, Linux (Ubuntu, Solaris), Windows Server, SQL Server, Nginx</dd>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-1 sm:gap-4 items-baseline">
+            <dt class="font-semibold text-slate-900 dark:text-white">Security &amp; Automation</dt>
+            <dd class="text-slate-700 dark:text-slate-300">Vulnerability Management, Patch Operations, CIS Benchmarks, ServiceNow REST APIs, Sumo Logic, Rundeck, Selenium</dd>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-1 sm:gap-4 items-baseline">
+            <dt class="font-semibold text-slate-900 dark:text-white">Frameworks &amp; Data</dt>
+            <dd class="text-slate-700 dark:text-slate-300">Flask, Node.js, Express, MongoDB, Redis</dd>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-1 sm:gap-4 items-baseline">
+            <dt class="font-semibold text-slate-900 dark:text-white">Spoken Languages</dt>
+            <dd class="text-slate-700 dark:text-slate-300">English, Spanish</dd>
+          </div>
+        </dl>
+      </section>
+    </article>
+    <footer class="no-print max-w-[860px] mx-auto mt-6 text-center text-xs text-slate-400 dark:text-slate-600">
+      &copy; 2026 Emiliano Aguilar
+    </footer>
+  </main>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+
+      try {
+        const savedTheme = localStorage.getItem('resume-theme');
+        if (savedTheme === 'dark') {
+          root.classList.add('dark');
+        }
+      } catch (e) {}
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          const isDark = root.classList.toggle('dark');
+          try {
+            localStorage.setItem('resume-theme', isDark ? 'dark' : 'light');
+          } catch (e) {}
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
